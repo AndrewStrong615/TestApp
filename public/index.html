@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test Shop: a tiny app for testing launches</title>
+<meta name="description" content="Sign up, buy Pro with Stripe's test card, and cancel. A tiny shop for testing Liftoff end to end. Stripe test mode only.">
+<meta property="og:title" content="Test Shop">
+<meta property="og:description" content="A tiny shop for testing launches. Stripe test mode only.">
+<meta property="og:image" content="/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Test Shop</a><span class="mode">Stripe test mode</span></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>A tiny shop for testing launches</h1>
+    <p>Sign up, buy Pro with Stripe's test card, then cancel it. Nothing here costs real money: the shop only runs on Stripe test keys.</p>
+  </section>
+  <section class="card">
+    <h2>Create an account</h2>
+    <form class="stack" method="post" action="/signup">
+      <label>Email <input data-testid="signup-email" name="email" type="email" autocomplete="email" required></label>
+      <label>Password <input data-testid="signup-password" name="password" type="password" minlength="8" autocomplete="new-password" required></label>
+      <button data-testid="signup-submit" type="submit">Sign up</button>
+    </form>
+    <p class="hint">Already have an account? The same form signs you in. Accounts last until the app restarts.</p>
+  </section>
+</main>
+<footer class="foot"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/setup">Setup check</a></footer>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# Render blueprint: one web service on the free plan ($0 a month).
+# Render > New > Blueprint > pick this repo. It asks for the two Stripe values.
+services:
+  - type: web
+    name: test-shop
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    envVars:
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false

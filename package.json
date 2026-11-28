@@ -1,0 +1,17 @@
+{
+  "name": "test-shop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A tiny shop for testing Liftoff end to end: sign-up, Stripe Checkout in test mode, a webhook, privacy and terms.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "stripe": "23.2.0"
+  }
+}
