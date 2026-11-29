@@ -11,12 +11,14 @@
 //   BREAK                  break things on purpose, to see Liftoff catch them:
 //                          any of legal, webhook, unlock, lock (comma-separated).
 //   PORT                   default 3000.
+//   SENTRY_DSN             optional: send errors to Sentry (see instrument.js).
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import Stripe from 'stripe';
+import * as Sentry from '@sentry/node';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 3000);
@@ -116,6 +118,15 @@ function applyEvent(event) {
     return `Pro ${user.pro ? 'on' : 'off'} for ${user.email}`;
   }
   return 'not used';
+}
+
+// Errors go to Sentry when it's set up (instrument.js), tagged with the signed-in user.
+function captureError(e, req) {
+  const user = currentUser(req);
+  Sentry.withScope((scope) => {
+    if (user) scope.setUser({ id: user.id });
+    Sentry.captureException(e);
+  });
 }
 
 // ---------- pages ----------
@@ -343,6 +354,7 @@ async function handle(req, res) {
         });
         return redirect(res, session.url);
       } catch (e) {
+        captureError(e, req);
         return send(res, 502, problemPage('Stripe said no', esc(e.message)));
       }
     }
@@ -352,6 +364,7 @@ async function handle(req, res) {
       try {
         await stripe.subscriptions.cancel(user.subscription);
       } catch (e) {
+        captureError(e, req);
         return send(res, 502, problemPage('Stripe wouldn\'t cancel', esc(e.message)));
       }
       return redirect(res, '/app?cancelled=1');
@@ -383,6 +396,7 @@ http
   .createServer((req, res) => {
     handle(req, res).catch((e) => {
       console.error(e);
+      captureError(e, req);
       if (!res.headersSent) send(res, e.status || 500, problemPage('Something went wrong', esc(e.message)));
       else res.end();
     });
