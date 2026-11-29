@@ -6,12 +6,17 @@
   "type": "module",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node --import ./instrument.js server.js",
+    "sentry:upload": "sentry-cli sourcemaps upload --release test-shop@$npm_package_version --url-prefix '~/' --ext js server.js instrument.js"
   },
   "engines": {
     "node": ">=20"
   },
   "dependencies": {
+    "@sentry/node": "^11.20.0",
     "stripe": "23.2.0"
+  },
+  "devDependencies": {
+    "@sentry/cli": "^3.8.2"
   }
 }
